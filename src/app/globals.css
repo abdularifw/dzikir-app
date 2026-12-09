@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand & Surface — Modern Islamic Minimalism */
+  --background: #f5f3ec;
+  --foreground: #1b241f;
+
+  --card: #ffffff;
+  --card-foreground: #1b241f;
+
+  --popover: #ffffff;
+  --popover-foreground: #1b241f;
+
+  --primary: #175237;
+  --primary-deep: #0f3a26;
+  --primary-foreground: #fafaf7;
+
+  --secondary: #e7efe9;
+  --secondary-foreground: #175237;
+
+  --muted: #eceae1;
+  --muted-foreground: #5a6860;
+
+  --accent: #d8e7dc;
+  --accent-foreground: #14452f;
+
+  --gold: #d4a548;
+  --gold-soft: #f5ecd6;
+
+  --destructive: #c43d3d;
+  --destructive-foreground: #ffffff;
+
+  --border: #e2e4dc;
+  --input: #dce0d7;
+  --ring: #175237;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+}
+
+.dark {
+  --background: #0e1713;
+  --foreground: #f2f4ef;
+
+  --card: #15221c;
+  --card-foreground: #f2f4ef;
+
+  --popover: #15221c;
+  --popover-foreground: #f2f4ef;
+
+  --primary: #2b7a54;
+  --primary-deep: #0d2b1d;
+  --primary-foreground: #f8faf8;
+
+  --secondary: #1d3128;
+  --secondary-foreground: #cde3d4;
+
+  --muted: #1b2922;
+  --muted-foreground: #9cb0a4;
+
+  --accent: #223b2f;
+  --accent-foreground: #dcece1;
+
+  --gold: #e0b65c;
+  --gold-soft: #2c2718;
+
+  --destructive: #dc4c4c;
+  --destructive-foreground: #ffffff;
+
+  --border: #25382f;
+  --input: #2a3f35;
+  --ring: #3d9a6d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), "Traditional Arabic", "Scheherazade New", serif;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.1;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, var(--safe-area-bottom));
+}
+
+.pt-safe {
+  padding-top: var(--safe-area-top);
+}

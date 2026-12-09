@@ -1,0 +1,110 @@
+[
+  {
+    "id": "dzikir-pagi",
+    "slug": "dzikir-pagi",
+    "name": "Dzikir Pagi",
+    "description": "Dzikir dan doa yang diamalkan di waktu pagi",
+    "group": "time",
+    "icon": "sunrise",
+    "order": 1
+  },
+  {
+    "id": "dzikir-petang",
+    "slug": "dzikir-petang",
+    "name": "Dzikir Petang",
+    "description": "Dzikir dan doa yang diamalkan di waktu petang",
+    "group": "time",
+    "icon": "sunset",
+    "order": 2
+  },
+  {
+    "id": "setelah-salat",
+    "slug": "setelah-salat",
+    "name": "Setelah Salat",
+    "description": "Dzikir yang diamalkan setelah salam salat fardhu",
+    "group": "time",
+    "icon": "landmark",
+    "order": 3
+  },
+  {
+    "id": "sebelum-tidur",
+    "slug": "sebelum-tidur",
+    "name": "Sebelum Tidur",
+    "description": "Dzikir dan doa sebelum beristirahat malam",
+    "group": "time",
+    "icon": "moon",
+    "order": 4
+  },
+  {
+    "id": "dzikir-harian",
+    "slug": "dzikir-harian",
+    "name": "Dzikir Harian",
+    "description": "Dzikir yang dianjurkan diamalkan setiap hari",
+    "group": "time",
+    "icon": "sparkles",
+    "order": 5
+  },
+  {
+    "id": "istighfar-ampunan",
+    "slug": "istighfar-ampunan",
+    "name": "Istighfar & Ampunan",
+    "description": "Memohon ampunan Allah atas dosa dan kekhilafan",
+    "group": "virtue",
+    "icon": "heart-handshake",
+    "order": 6
+  },
+  {
+    "id": "mengingat-allah",
+    "slug": "mengingat-allah",
+    "name": "Mengingat Allah",
+    "description": "Menyucikan, memuji, dan mengagungkan Allah",
+    "group": "virtue",
+    "icon": "star",
+    "order": 7
+  },
+  {
+    "id": "perlindungan",
+    "slug": "perlindungan",
+    "name": "Memohon Perlindungan",
+    "description": "Berlindung kepada Allah dari berbagai keburukan",
+    "group": "virtue",
+    "icon": "shield",
+    "order": 8
+  },
+  {
+    "id": "rezeki-keberkahan",
+    "slug": "rezeki-keberkahan",
+    "name": "Rezeki & Keberkahan",
+    "description": "Pengelompokan edukatif dzikir yang disebut berkaitan dengan keberkahan",
+    "group": "virtue",
+    "icon": "sprout",
+    "order": 9
+  },
+  {
+    "id": "penghapus-dosa",
+    "slug": "penghapus-dosa",
+    "name": "Penghapus Dosa",
+    "description": "Dzikir yang dijelaskan dalam dalil sebagai sebab diampuninya dosa",
+    "group": "virtue",
+    "icon": "droplets",
+    "order": 10
+  },
+  {
+    "id": "ketenangan-hati",
+    "slug": "ketenangan-hati",
+    "name": "Ketenangan Hati",
+    "description": "Menghadirkan ketenteraman jiwa dengan berdzikir kepada Allah",
+    "group": "virtue",
+    "icon": "feather",
+    "order": 11
+  },
+  {
+    "id": "menghadapi-kesulitan",
+    "slug": "menghadapi-kesulitan",
+    "name": "Menghadapi Kesulitan",
+    "description": "Dzikir dan doa untuk memohon kelapangan ketika menghadapi ujian",
+    "group": "virtue",
+    "icon": "compass",
+    "order": 12
+  }
+]

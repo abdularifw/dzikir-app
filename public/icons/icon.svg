@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1c6141" />
+      <stop offset="100%" stop-color="#0d3322" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <!-- Mosque dome silhouette -->
+  <path
+    d="M256 108 C256 108 268 128 268 144 C318 164 348 206 348 258 L348 286 L164 286 L164 258 C164 206 194 164 244 144 C244 128 256 108 256 108 Z"
+    fill="#f5f3ec"
+  />
+  <!-- Subtle crescent finial -->
+  <circle cx="256" cy="96" r="10" fill="#d4a548" />
+  <!-- Tasbih beads arc below dome -->
+  <g fill="#e7efe9">
+    <circle cx="152" cy="316" r="13" />
+    <circle cx="176" cy="342" r="14" />
+    <circle cx="208" cy="360" r="15" />
+    <circle cx="242" cy="369" r="15" />
+    <circle cx="276" cy="369" r="15" />
+    <circle cx="310" cy="360" r="15" />
+    <circle cx="342" cy="342" r="14" />
+    <circle cx="366" cy="316" r="13" />
+  </g>
+  <circle cx="259" cy="402" r="11" fill="#d4a548" />
+</svg>
