@@ -69,6 +69,7 @@ describe("CounterView component", () => {
     render(<CounterView dhikr={istighfar} />);
 
     expect(screen.getByText("أَسْتَغْفِرُ اللَّهَ")).toBeInTheDocument();
+    expect(screen.getByText(/Aku memohon ampun kepada Allah\./i)).toBeInTheDocument();
     expect(screen.getByTestId("counter-value")).toHaveTextContent("0");
     expect(screen.getByText(/Target pribadi: 2 kali/i)).toBeInTheDocument();
 
@@ -85,9 +86,13 @@ describe("CounterView component", () => {
     fireEvent.click(tapBtn);
     expect(screen.getByTestId("counter-value")).toHaveTextContent("3");
 
-    // Undo -> 2
+    // Undo requires confirmation -> 2
     fireEvent.click(screen.getByRole("button", { name: /Kurangi satu hitungan/i }));
-    expect(screen.getByTestId("counter-value")).toHaveTextContent("2");
+    expect(screen.getByText("Kurangi satu hitungan?")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Ya, Kurangi" }));
+    await waitFor(() => {
+      expect(screen.getByTestId("counter-value")).toHaveTextContent("2");
+    });
 
     // Reset requires confirmation
     fireEvent.click(screen.getByRole("button", { name: "Reset hitungan sesi" }));
@@ -96,5 +101,12 @@ describe("CounterView component", () => {
     await waitFor(() => {
       expect(screen.getByTestId("counter-value")).toHaveTextContent("0");
     });
+  });
+
+  it("omits translation on the counter screen for long dhikr like Ayat Kursi", () => {
+    const ayatKursi = dhikrService.getDhikrById("ayat-kursi")!;
+    render(<CounterView dhikr={ayatKursi} />);
+
+    expect(screen.queryByText(/Kursi-Nya meliputi langit dan bumi/i)).not.toBeInTheDocument();
   });
 });

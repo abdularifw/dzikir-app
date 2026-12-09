@@ -39,8 +39,18 @@ export interface CounterViewProps {
 const RING_RADIUS = 88;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 const PERSONAL_PRESETS = [33, 50, 100, 300] as const;
+const SHORT_DHIKR_MAX_ARABIC_LENGTH = 80;
+const SHORT_DHIKR_MAX_TRANSLATION_LENGTH = 120;
+
+export function isShortDhikr(dhikr: Dhikr): boolean {
+  return (
+    dhikr.arabic.length <= SHORT_DHIKR_MAX_ARABIC_LENGTH &&
+    dhikr.translation.length <= SHORT_DHIKR_MAX_TRANSLATION_LENGTH
+  );
+}
 
 export function CounterView({ dhikr }: CounterViewProps) {
+  const [undoDialogOpen, setUndoDialogOpen] = React.useState(false);
   const [resetDialogOpen, setResetDialogOpen] = React.useState(false);
   const [settingsDialogOpen, setSettingsDialogOpen] = React.useState(false);
   const [customTargetInput, setCustomTargetInput] = React.useState(
@@ -167,11 +177,16 @@ export function CounterView({ dhikr }: CounterViewProps) {
 
       {/* Center Content: Reading + Circular Progress Ring */}
       <div className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center gap-6 px-5 py-4 text-center">
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <p className="font-arabic line-clamp-3 text-3xl text-white sm:text-4xl">{dhikr.arabic}</p>
           <p className="line-clamp-2 text-sm font-medium text-emerald-100/90 sm:text-base">
             {dhikr.transliteration}
           </p>
+          {isShortDhikr(dhikr) ? (
+            <p className="mx-auto max-w-sm text-xs leading-relaxed text-emerald-100/75 sm:text-sm">
+              &ldquo;{dhikr.translation}&rdquo;
+            </p>
+          ) : null}
         </div>
 
         {/* Circular Progress Ring */}
@@ -245,7 +260,7 @@ export function CounterView({ dhikr }: CounterViewProps) {
           {/* Undo Button */}
           <button
             type="button"
-            onClick={() => void undo()}
+            onClick={() => setUndoDialogOpen(true)}
             disabled={currentCount <= 0}
             aria-label="Kurangi satu hitungan (Undo)"
             className="text-primary-deep flex h-14 w-14 items-center justify-center rounded-2xl bg-white/90 shadow-md transition-transform hover:bg-white focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:outline-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
@@ -284,6 +299,19 @@ export function CounterView({ dhikr }: CounterViewProps) {
             : `Target pribadi: ${currentTarget} kali (opsional)`}
         </p>
       </footer>
+
+      {/* Undo Confirmation Dialog */}
+      <ConfirmDialog
+        open={undoDialogOpen}
+        onOpenChange={setUndoDialogOpen}
+        title="Kurangi satu hitungan?"
+        description={`Hitungan sesi saat ini akan dikurangi dari ${currentCount} menjadi ${Math.max(0, currentCount - 1)}.`}
+        confirmLabel="Ya, Kurangi"
+        cancelLabel="Batal"
+        onConfirm={async () => {
+          await undo();
+        }}
+      />
 
       {/* Reset Confirmation Dialog */}
       <ConfirmDialog

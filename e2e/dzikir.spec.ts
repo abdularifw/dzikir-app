@@ -42,6 +42,7 @@ test.describe("DZIKIR App End-to-End Flows", () => {
     await expect(countEl).toHaveText("5");
 
     await page.getByRole("button", { name: /Kurangi satu hitungan/i }).click();
+    await page.getByRole("button", { name: "Ya, Kurangi" }).click();
     await expect(countEl).toHaveText("4");
     await expect(countEl).toHaveAttribute("data-syncing", "false");
 
